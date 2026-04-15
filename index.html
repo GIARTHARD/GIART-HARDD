@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIART HARD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0f;
+    color: #fff;
+}
+
+/* Фон */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, #1a1a40, #000);
+    animation: moveBg 20s infinite linear;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-25%, -25%); }
+    100% { transform: translate(0,0); }
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #00f0ff, #ff00ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Секции — ВИДНЫ СРАЗУ */
+.section {
+    margin: 50px 0;
+    opacity: 1;
+    transform: translateY(0);
+    transition: 1s;
+}
+
+/* Анимация при скролле */
+.section.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #00f0ff;
+}
+
+ul {
+    margin-left: 20px;
+    line-height: 1.8;
+}
+
+.highlight {
+    color: #ff00ff;
+}
+
+/* Карточки */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00f0ff, #ff00ff);
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    opacity: 0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 GIART HARD</h1>
+
+<div class="section">
+<p>Привет! Меня зовут <span class="highlight">GIART</span>, и я создаю будущий маркетплейс нового уровня.</p>
+<p>Это масштабная платформа для игровой индустрии и цифровых товаров.</p>
+</div>
+
+<div class="section">
+<h2>🔥 Что планируется</h2>
+<ul>
+<li>🎮 Более 200 игр</li>
+<li>💳 Донаты, аккаунты, подписки</li>
+<li>💰 Баланс и внутриигровая валюта</li>
+<li>🔑 Предметы и безопасные сделки</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>🛒 Возможности</h2>
+<ul>
+<li>Аккаунты, скины, игры</li>
+<li>Пополнение Steam</li>
+<li>Ваучеры, медиа</li>
+<li>Моды, услуги, обучение</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>🚀 Почему GIART HARD</h2>
+<div class="cards">
+<div class="card">Нет доверия</div>
+<div class="card">Нет удобства</div>
+<div class="card">Нет системы</div>
+</div>
+</div>
+
+<div class="section">
+<h2>💡 Решение</h2>
+<div class="cards">
+<div class="card">Безопасные сделки</div>
+<div class="card">Всё в одном месте</div>
+<div class="card">Гарантии</div>
+</div>
+</div>
+
+<div class="section">
+<h2>👥 Команда</h2>
+<p>Ищу разработчиков, IT-специалистов и сильных людей в команду.</p>
+</div>
+
+<div class="section">
+<h2>🚧 Сейчас</h2>
+<p>Проект в разработке. Запуск требует времени.</p>
+<a href="#" class="btn">Следить</a>
+</div>
+
+<footer>
+<p>GIART HARD — создаём будущее цифрового рынка</p>
+</footer>
+
+</div>
+
+<script>
+const elements = document.querySelectorAll('.section');
+
+elements.forEach(el => el.classList.add('hidden'));
+
+function showOnScroll() {
+    elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.classList.add('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', showOnScroll);
+window.addEventListener('load', showOnScroll);
+</script>
+
+</body>
+</html>
